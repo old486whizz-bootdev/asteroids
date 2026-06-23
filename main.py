@@ -1,7 +1,7 @@
 import pygame
 from player import Player
 from circleshape import CircleShape
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED
 from logger import log_state
 
 def main():
@@ -20,6 +20,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        playerobj.update(dt)
         playerobj.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
