@@ -1,6 +1,7 @@
+import sys
 import pygame
 from constants      import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED
-from logger         import log_state
+from logger         import log_state, log_event
 from circleshape    import CircleShape
 from player         import Player
 from asteroid       import Asteroid
@@ -32,6 +33,12 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        for item in asteroids:
+            if item.collides_with(playerobj):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         for item in drawable:
             item.draw(screen)
         pygame.display.flip()
